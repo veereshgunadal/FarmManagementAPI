@@ -24,5 +24,5 @@ class CropExpenseRepository():
     def update_crop_expense(self, crop_expense_id):
         pass
 
-    def delete_crop_expense(self):
+    def remove_crop_expense(self):
         pass

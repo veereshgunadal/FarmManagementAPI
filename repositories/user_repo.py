@@ -19,5 +19,5 @@ class UserRepository():
     def update_user(self, user_id):
         pass
 
-    def delete_user(self):
+    def remove_user(self):
         pass

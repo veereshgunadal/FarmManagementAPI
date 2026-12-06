@@ -19,5 +19,5 @@ class LandDevelopmentRepository():
     def update_land_development(self, development_id):
         pass
 
-    def delete_land_development(self, crop_sale_id):
+    def remove_land_development(self, crop_sale_id):
         pass

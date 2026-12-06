@@ -22,5 +22,5 @@ class AuditRepository():
     def update_audit(self, audit_id):
         pass
 
-    def delete_audit(self, audit_id):
+    def remove_audit(self, audit_id):
         pass

@@ -18,5 +18,5 @@ class FinancialYearRepository():
     def update_financial_year(self, financial_year_id):
         pass
 
-    def delete_financial_year(self):
+    def remove_financial_year(self):
         pass

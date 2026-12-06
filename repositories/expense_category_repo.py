@@ -24,5 +24,5 @@ class ExpenseCategoryRepository():
             retun None
         return expense_category
 
-    def delete_user(self, category_id):
+    def remove_expense_category(self, category_id):
         pass

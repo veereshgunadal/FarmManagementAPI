@@ -21,5 +21,5 @@ class CropSaleRepository():
     def update_crop_sale(self, crop_sale_id):
         pass
 
-    def delete_crop_sale(self, crop_sale_id):
+    def remove_crop_sale(self, crop_sale_id):
         pass
