@@ -1,0 +1,28 @@
+from models import ExpenseCategoryModel
+
+class ExpenseCategoryRepository():
+    def __init__(self, db):
+        self.db = db
+
+    def retrieve_expense_category(self, category_id):
+        expense_category = self.db.query(ExpenseCategoryModel).filter(ExpenseCategoryModel.category_id == category_id).all()
+        return expense_category
+
+    #category_name - Fertilizer, Pesticide, Labour wages
+    #expense_type - crop, or land_development depends on category name
+
+    def create_expense_category(self, category_name, expense_type, owner_percentage, partner_percentage):
+        expense_category = ExpenseCategoryModel(category_name = category_name, expense_type = expense_type, owner_percentage = owner_percentage, partner_percentage = partner_percentage)
+        self.db.add(expense_category)
+        self.db.commit()
+        self.db.refresh(expense_category)
+        return expense_category
+
+    def update_expense_category(self, category_id):
+        expense_category = expense_category = self.db.query(ExpenseCategoryModel).filter(ExpenseCategoryModel.category_id == category_id).all()
+        if expense_category is None:
+            retun None
+        return expense_category
+
+    def delete_user(self, category_id):
+        pass

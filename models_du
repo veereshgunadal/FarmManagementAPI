@@ -4,7 +4,8 @@ from database import Base
 
 
 # Table 1
-class User(Base):
+class UserModel(Base):
+    __table__ = "users"
     user_id = Column(Integer, primary_key = True, nullable = False)
     username = Column(String, nullable = False)
     password = Column(String, nullable = False)
@@ -14,17 +15,19 @@ class User(Base):
 
 # this admin can create once
 # Table 2
-class FinancialYear(Base):
+class FinancialYearModel(Base):
+    __table__ = "financialyears"
     financial_year_id = Column(Integer, primary_key = True, nullable = False)
     year_name = Column(String, nullable = False)
     start_date = Column(DateTime, nullable = False)
     end_date = Column(DateTime, nullable = False)
-    is_closed = Column(Boolean)
+    is_closed = Column(Boolean, default = False)
 
 # this admin can only edit these, whenever new expense comes
 
 # Table 3
-class ExpenseCategory(Base):
+class ExpenseCategoryModel(Base):
+    __table__ = "expensecategory"
     category_id = Column(Integer, primary_key = True, nullable = False)
     category_name = Column(String, nullable = False)
     expense_type = Column(String, nullable = False)
@@ -38,8 +41,9 @@ class ExpenseCategory(Base):
 
 # Table 4
 
-class CropExpense(Base):
-    expense_id = Column(Integer, primary_key = True)
+class CropExpenseModel(Base):
+    __table__ = "cropexpenses"
+    crop_expense_id = Column(Integer, primary_key = True)
     financial_year_id = Column(Integer, ForeignKey(FinancialYear.financial_year_id), nullable = False)
     category_id = Column(Integer, ForeignKey(ExpenseCategory.category_id), nullable = False)
     description = Column(String, nullable = False)
@@ -55,8 +59,9 @@ class CropExpense(Base):
 
 # table 5
 
-class CropSale(Base):
-    sale_id = Column(Integer, primary_key = True)
+class CropSaleModel(Base):
+    __table__ = "cropsales"
+    crop_sale_id = Column(Integer, primary_key = True)
     financial_year_id = Column(Integer, ForeignKey(FinancialYear.financial_year_id), nullable = False)
     crop_name = Column(String, nullable = False)
     sale_date = Column(DateTime, default = datetime.now())
@@ -68,7 +73,8 @@ class CropSale(Base):
     is_deleted = Column(Boolean, nullable = False)
 
 # Table 6
-class LandDevelopment(Base):
+class LandDevelopmentModel(Base):
+    __table__ = "landdevelopments"
     development_id = Column(Integer, primary_key = True)
     category_id = Column(Integer, ForeignKey(ExpenseCategory.category_id), nullable = False)
     description = Column(String, nullable = False)
@@ -78,10 +84,11 @@ class LandDevelopment(Base):
     is_deleted = Column(Boolean, nullable = False)
 
 # Table 7
-class PartnerTransaction(Base):
+class PartnerTransactionModel(Base):
+    __table__ = "partnertransactions"
     transaction_id = Column(Integer, primary_key = True)
     financial_year_id = Column(Integer, ForeignKey(FinancialYear.financial_year_id), nullable = False)
-    transaction_date = Column(DateTime, nullable = False)
+    transaction_date = Column(DateTime, default = datetime.now())
     transaction_type = Column(String, nullable = False) #transaction_type	String	expense_adjustment
     amount = Column(Decimal, nullable = False)
     description = Column(String, nullable = False)
@@ -89,8 +96,9 @@ class PartnerTransaction(Base):
 
 # Table 8
 
-class AuditTable(Base):
-    transaction_id = Column(Integer, primary_key = True)
+class AuditModel(Base):
+    __table__ = "audits"
+    audit_id = Column(Integer, primary_key = True)
     table_name = Column(String, nullable = False)
     record_id = Column(Integer, nullable = False)
     old_value = Column(JSON, nullable = False)
