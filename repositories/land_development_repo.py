@@ -8,8 +8,8 @@ class LandDevelopmentRepository():
         land_development = self.db.query(LandDevelopmentModel).filter(LandDevelopmentModel.crop_expense_id == crop_expense_id).all()
         return land_development
 
-    def create_land_development(self, development_id, category_id, description, amount, created_by, is_deleted):
-        land_development = LandDevelopmentModel(development_id = development_id, category_id = category_id, 
+    def create_land_development(self, category_id, description, amount, created_by, is_deleted):
+        land_development = LandDevelopmentModel(category_id = category_id, 
                              description = description, amount = amount, created_by = created_by)
         self.db.add(land_development)
         self.db.commit()

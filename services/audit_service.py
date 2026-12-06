@@ -11,8 +11,8 @@ class AuditService():
     #category_name - Fertilizer, Pesticide, Labour wages
     #expense_type - crop, or land_development depends on category name
 
-    def create_audit(self, development_id, category_id, description, amount, created_by, is_deleted):
-        return self.audit_repository.create_audit(development_id, category_id, description, amount, created_by, is_deleted)
+    def create_audit(self,  table_name, record_id, old_value, new_value, modified_by):
+        return self.audit_repository.create_audit( table_name, record_id, old_value, new_value, modified_by)
 
     def update_audit(self, audit_id):
         return self.audit_repository.update_audit(audit_id)

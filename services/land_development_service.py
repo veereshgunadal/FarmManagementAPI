@@ -11,8 +11,8 @@ class LandDevelopmentService():
     #category_name - Fertilizer, Pesticide, Labour wages
     #expense_type - crop, or land_development depends on category name
 
-    def create_land_development(self, development_id, category_id, description, amount, created_by, is_deleted):
-        return self.land_development_repository.create_land_development(development_id, category_id, description, amount, created_by, is_deleted)
+    def create_land_development(self, category_id, description, amount, created_by, is_deleted):
+        return self.land_development_repository.create_land_development(category_id, description, amount, created_by, is_deleted)
 
     def update_land_development(self, development_id):
         return self.land_development_repository.update_land_development(development_id)

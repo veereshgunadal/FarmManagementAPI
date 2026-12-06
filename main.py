@@ -1,8 +1,23 @@
 from fastapi import FastAPI
+from routers.user_router import user
+from routers.financial_year_router import financial_year
+from routers.expense_category_router import expense_category
+from routers.crop_expense_router import crop_expense
+from routers.crop_sale_router import crop_sale
+from routers.land_development_router import land_development
+from routers.partner_transaction_router import partner_transaction
+from routers.audit_router import audit
 
 app = FastAPI()
 
-#app.include_router()
+app.include_router(user)
+app.include_router(financial_year)
+app.include_router(expense_category)
+app.include_router(crop_expense)
+app.include_router(crop_sale)
+app.include_router(land_development)
+app.include_router(partner_transaction)
+app.include_router(audit)
 
 @app.get("/")
 def get():
