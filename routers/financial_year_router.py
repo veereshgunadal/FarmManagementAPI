@@ -17,6 +17,12 @@ def retrieve_financial_year(financial_year_id : int, db : Session = Depends(get_
     financial_year = service.retrieve_financial_year(financial_year_id)
     return financial_year
 
+@financial_year.get("/financial_year")
+def retrieve_all_financial_year(db : Session = Depends(get_db)):
+    service = FinancialYearService(db)
+    financial_year = service.retrieve_all_financial_year()
+    return financial_year
+
 @financial_year.get("/financial_year_summary")
 def retrieve_financial_year_summary(financial_year_id : int, db : Session = Depends(get_db)):
     service = FinancialYearService(db)

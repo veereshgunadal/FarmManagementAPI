@@ -15,9 +15,13 @@ class FinancialYearService():
     def retrieve_financial_year(self, financial_year_id):
         return self.financial_year_repository.retrieve_financial_year(financial_year_id)
 
+    def retrieve_all_financial_year(self):
+        return self.financial_year_repository.retrieve_all_financial_year()
+
     def retrieve_financial_year_summary(self, financial_year_id):
         financial_year = self.financial_year_repository.retrieve_financial_year(financial_year_id)
         financial_year_name = financial_year.year_name
+
         total_expense = self.crop_expense_repository.retrieve_total_expense(financial_year_id)
         total_sale = self.crop_sale_repository.retrieve_total_sale(financial_year_id)
         net_profit = total_sale - total_expense

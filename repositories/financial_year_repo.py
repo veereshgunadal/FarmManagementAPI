@@ -8,6 +8,10 @@ class FinancialYearRepository():
         financial_year = self.db.query(FinancialYearModel).filter(FinancialYearModel.financial_year_id == financial_year_id).first()
         return financial_year
 
+    def retrieve_all_financial_year(self):
+        financial_year = self.db.query(FinancialYearModel).filter().all()
+        return financial_year
+
     def create_financial_year(self, year_name, start_date, end_date):
         financial_year = FinancialYearModel(year_name = year_name, start_date = start_date, end_date = end_date)
         self.db.add(financial_year)

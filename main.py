@@ -7,10 +7,15 @@ from routers.crop_sale_router import crop_sale
 from routers.land_development_router import land_development
 from routers.partner_transaction_router import partner_transaction
 from routers.audit_router import audit
-
 from database import Base, engine
 
 from config import settings
+
+# Ui integration
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from fastapi.responses import HTMLResponse
+from fastapi import Request
 
 app = FastAPI()
 
@@ -29,3 +34,16 @@ def get():
     return {"message" : " Feeling doing impossible things",
             "possible" : "within 3 days i wrote api here",
             "app_name" : settings.app_name }
+
+# static files
+app.mount("/static", StaticFiles(directory="static"), name= "static")
+templates = Jinja2Templates(directory="templates")
+
+# ui home page
+@app.get("/home", response_class=HTMLResponse)
+def get_home(request : Request):
+    return templates.TemplateResponse("dashboard.html",{"request":request})
+
+@app.get("/crop_sales", response_class=HTMLResponse)
+def get_crop_sales(request : Request):
+    return templates.TemplateResponse("crop_sales.html",{"request":request})
