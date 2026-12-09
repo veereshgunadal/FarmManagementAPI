@@ -10,6 +10,8 @@ from routers.audit_router import audit
 
 from database import Base, engine
 
+from config import settings
+
 app = FastAPI()
 
 app.include_router(user)
@@ -24,4 +26,6 @@ app.include_router(audit)
 Base.metadata.create_all(bind=engine)
 @app.get("/")
 def get():
-    return {"message" : " Feeling doing impossible things"}
+    return {"message" : " Feeling doing impossible things",
+            "possible" : "within 3 days i wrote api here",
+            "app_name" : settings.app_name }
