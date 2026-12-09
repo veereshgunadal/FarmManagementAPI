@@ -8,6 +8,8 @@ from routers.land_development_router import land_development
 from routers.partner_transaction_router import partner_transaction
 from routers.audit_router import audit
 
+from database import Base, engine
+
 app = FastAPI()
 
 app.include_router(user)
@@ -19,6 +21,7 @@ app.include_router(land_development)
 app.include_router(partner_transaction)
 app.include_router(audit)
 
+Base.metadata.create_all(bind=engine)
 @app.get("/")
 def get():
     return {"message" : " Feeling doing impossible things"}

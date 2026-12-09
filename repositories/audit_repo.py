@@ -8,7 +8,7 @@ class AuditRepository():
         self.db = db
 
     def retrieve_audit(self, audit_id):
-        audit = self.db.query(AuditModel).filter(AuditModel.crop_expense_id == crop_expense_id).all()
+        audit = self.db.query(AuditModel).filter(AuditModel.crop_expense_id == crop_expense_id).first()
         return land_development
 
     def create_audit(self, table_name, record_id, old_value, new_value, modified_by):

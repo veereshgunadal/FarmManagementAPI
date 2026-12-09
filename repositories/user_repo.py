@@ -6,7 +6,7 @@ class UserRepository():
         self.db = db
 
     def retrieve_user(self, user_id):
-        user = self.db.query(UserModel).filter(UserModel.user_id == user_id).all()
+        user = self.db.query(UserModel).filter(UserModel.user_id == user_id).first()
         return user
 
     def create_user(self, username, password, name, role):

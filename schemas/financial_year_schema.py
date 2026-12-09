@@ -1,4 +1,6 @@
 from pydantic import BaseModel, Field
+from decimal import Decimal
+from datetime import datetime, date
 
 
 # this admin can create once
@@ -6,7 +8,7 @@ from pydantic import BaseModel, Field
 class PostFinancialYearRequest(BaseModel):
     
     year_name : str
-    start_date : str
-    end_date : str
-    is_closed : str | None
+    start_date : date
+    end_date : date
+    is_closed : bool | None = Field(default = False)
 

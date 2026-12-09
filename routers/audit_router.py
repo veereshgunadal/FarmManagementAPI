@@ -1,28 +1,33 @@
-from fastapi import APIRouter, Session, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.orm import Session
 from services.audit_service import AuditService
 from database import get_db
 
+from schemas.audit_schema import PostAuditRequest
+
 audit = APIRouter()
 
-@user.get("/audit/{audit_id}")
+@audit.get("/audit/{audit_id}")
 def retrieve_audit(audit_id : int, db : Session = Depends(get_db)):
     service = AuditService(db)
-    user = service.retrieve_audit(audit_id)
-    return transaction
+    audit = service.retrieve_audit(audit_id)
+    return audit
 
-@user.post("/audit")
-def create_audit(request : PostUserRequest, db : Session = Depends(get_db)):
+@audit.post("/audit")
+def create_audit(request : PostAuditRequest, db : Session = Depends(get_db)):
     service = AuditService(db)
-    user = service.create_audit(table_name, record_id, old_value, new_value, modified_by)
-    return transaction
+    audit = service.create_audit(table_name, record_id, old_value, new_value, modified_by)
+    return audit
 
-@user.patch("/audit/{audit_id}")
-def update_audit(audit_id : int, request : PostUserRequest, db : Session = Depends(get_db)):
+"""
+@audit.patch("/audit/{audit_id}")
+def update_audit(audit_id : int, request : PostAuditRequest, db : Session = Depends(get_db)):
     service = AuditService(db)
-    user = service.update_audit(audit_id)
-    return transaction
+    audit = service.update_audit(audit_id)
+    return audit
 
-@user.delete("/audit/{audit_id}", status_code = status.HTTP_204_NO_CONTENT)
+@audit.delete("/audit/{audit_id}", status_code = status.HTTP_204_NO_CONTENT)
 def remove_audit(audit_id : int, db : Session = Depends(get_db)):
     service = AuditService(db)
     service.remove_audit(audit_id)
+"""

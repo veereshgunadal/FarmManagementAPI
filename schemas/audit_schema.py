@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from datetime import date, datetime
 
 
 class PostAuditRequest(BaseModel):
@@ -8,4 +9,4 @@ class PostAuditRequest(BaseModel):
     old_value : str # json
     new_value : str # json
     modified_by : str
-    modified_at : str | None = Field(default = datetime.now())
+    modified_at : datetime | None = Field(default = datetime.now)

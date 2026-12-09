@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from datetime import datetime
 
 # Table 1
 class PostUserRequest(BaseModel):
@@ -6,5 +7,10 @@ class PostUserRequest(BaseModel):
     password : str
     name : str
     role : str
-    created_at : str | None
+    created_at : datetime | None = Field(default = datetime.now)
+
+class PostUserLogin(BaseModel):
+    user_id : int
+    password : str
+    role : str
 
