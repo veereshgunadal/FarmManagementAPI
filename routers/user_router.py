@@ -23,7 +23,7 @@ def login(request : PostUserLogin, db : Session = Depends(get_db)):
     if user.password != password or user.role != role:
         raise HTTPException(status_code = 400, detail = "Invalid credentials")
     access_token = create_access_token(user_id, role)
-    return access_token
+    return {"access_token" : access_token}
 
 @user.get("/user/{user_id}")
 def retrieve_user(user_id : int, db : Session = Depends(get_db)):

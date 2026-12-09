@@ -8,7 +8,7 @@ class PostCropSaleRequest(BaseModel):
     
     #financial_year_id : int - derive from sale date
     crop_name : str
-    sale_date : datetime | None = Field(default = datetime.now)
+    sale_date : datetime # UI is mandaoty, in swagger api its taking from here| None = Field(default = datetime.now)
     quantity : Decimal
     unit : str | None = Field(default = "Kg")
     total_amount : Decimal

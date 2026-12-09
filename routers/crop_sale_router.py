@@ -29,6 +29,7 @@ def create_crop_sale(request : PostCropSaleRequest, db : Session = Depends(get_d
     user = service.retrieve_user(user_id)
     if user is None:
         raise HTTPException(status_code = 404, detail = "Customer doesnot exist")
+    print(request.crop_name, request.sale_date, request.quantity, request.unit, request.total_amount, request.description)
     crop_name = request.crop_name
     sale_date = request.sale_date
     quantity = request.quantity

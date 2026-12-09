@@ -121,10 +121,16 @@ document.getElementById("cropSaleForm").addEventListener("submit", async functio
         description: document.getElementById("description").value
     };
 
+    // console.log("Sale data:", saleData); - print request body in browser console
+
+    const token = sessionStorage.getItem("access_token");
+    console.log("Token:", token);
+
     const response = await fetch("/crop_sale", {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
         },
         body: JSON.stringify(saleData)
     });

@@ -18,6 +18,13 @@ def retrieve_expense_category(category_id : int, db : Session = Depends(get_db))
     #category_name - Fertilizer, Pesticide, Labour wages
     #expense_type - crop, or land_development depends on category name
 
+# for ui added this , to show dropdown list to select categoty id by catrgory name
+@expense_category.get("/expense_category")
+def retrieve_all_expense_category(db : Session = Depends(get_db)):
+    service = ExpenseCategoryService(db)
+    expense_category = service.retrieve_all_expense_category()
+    return expense_category
+
 @expense_category.post("/expense_category")
 def create_expense_category(request : PostExpenseCategoryRequest, db : Session = Depends(get_db), user_details : tuple = Depends(get_authenticated_user)):
     service = UserService(db)

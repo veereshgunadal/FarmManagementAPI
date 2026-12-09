@@ -8,6 +8,9 @@ class ExpenseCategoryRepository():
         expense_category = self.db.query(ExpenseCategoryModel).filter(ExpenseCategoryModel.category_id == category_id).first()
         return expense_category
 
+    def retrieve_all_expense_category(self):
+        expense_category = self.db.query(ExpenseCategoryModel).filter().all()
+        return expense_category
     #category_name - Fertilizer, Pesticide, Labour wages
     #expense_type - crop, or land_development depends on category name
 

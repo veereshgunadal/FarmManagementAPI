@@ -29,6 +29,7 @@ class FinancialYearService():
         partner_profit = owner_profit
 
         total_partner_balance = self.partner_transaction_repository.get_partner_balance(financial_year_id)
+        total_owner_balance = 0
         if total_partner_balance < 0:
             total_partner_balance = abs(total_partner_balance)
         else:

@@ -40,10 +40,18 @@ app.mount("/static", StaticFiles(directory="static"), name= "static")
 templates = Jinja2Templates(directory="templates")
 
 # ui home page
+@app.get("/login")
+def login_page(request : Request):
+    return templates.TemplateResponse("login.html", {"request":request})
+
 @app.get("/home", response_class=HTMLResponse)
 def get_home(request : Request):
     return templates.TemplateResponse("dashboard.html",{"request":request})
 
 @app.get("/crop_sales", response_class=HTMLResponse)
-def get_crop_sales(request : Request):
+def crop_sales_page(request : Request):
     return templates.TemplateResponse("crop_sales.html",{"request":request})
+
+@app.get("/crop_expenses", response_class=HTMLResponse)
+def crop_expenses_page(request : Request):
+    return templates.TemplateResponse("crop_expenses.html",{"request": request})

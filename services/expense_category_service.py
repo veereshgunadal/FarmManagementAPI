@@ -8,6 +8,9 @@ class ExpenseCategoryService():
     def retrieve_expense_category(self, category_id):
         return self.expense_category_repository.retrieve_expense_category(category_id)
 
+    def retrieve_all_expense_category(self):
+        return self.expense_category_repository.retrieve_all_expense_category()
+
     #category_name - Fertilizer, Pesticide, Labour wages
     #expense_type - crop, or land_development depends on category name
 
