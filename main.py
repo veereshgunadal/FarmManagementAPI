@@ -55,3 +55,7 @@ def crop_sales_page(request : Request):
 @app.get("/crop_expenses", response_class=HTMLResponse)
 def crop_expenses_page(request : Request):
     return templates.TemplateResponse("crop_expenses.html",{"request": request})
+
+@app.get("/land_developments", response_class=HTMLResponse)
+def land_developments_page(request : Request):
+    return templates.TemplateResponse("land_developments.html",{"request": request})
