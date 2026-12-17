@@ -59,3 +59,11 @@ def crop_expenses_page(request : Request):
 @app.get("/land_developments", response_class=HTMLResponse)
 def land_developments_page(request : Request):
     return templates.TemplateResponse("land_developments.html",{"request": request})
+
+@app.get("/financial_summary", response_class=HTMLResponse)
+def financial_summary_page(request : Request):
+    return templates.TemplateResponse("financial_summary.html",{"request": request})
+
+@app.get("/partner_transactions", response_class=HTMLResponse)
+def partner_transactions_page(request : Request):
+    return templates.TemplateResponse("partner_transactions.html",{"request": request})

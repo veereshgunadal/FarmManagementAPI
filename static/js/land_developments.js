@@ -66,13 +66,13 @@ async function loadLandDevelopments() {
             `${LAND_DEVELOPMENT_API}?financial_year_id=${financialYearId}`
         );
 
-        if (!response.ok) throw new Error("Unable to load expenses");
+        if (!response.ok) throw new Error("Unable to load land developments");
 
-        const landdevelopment = await response.json();
+        const landdevelopments = await response.json();
 
         table.innerHTML = "";
 
-        if (landdevelopment.length === 0) {
+        if (landdevelopments.length === 0) {
             table.innerHTML = `
                 <tr><td colspan="7" class="text-center">
                     No land developments found
@@ -80,12 +80,12 @@ async function loadLandDevelopments() {
             return;
         }
 
-        landdevelopment.forEach(landdevelopment => {
+        landdevelopments.forEach(landdevelopment => {
 
             const row = `
                 <tr>
                     <td>${landdevelopment.land_development_id}</td>
-                    <td>${expense.category_name || expense.category_id}</td>
+                    <td>${landdevelopment.category_name || landdevelopment.category_id}</td>
                     <td>${new Date(landdevelopment.expense_date).toLocaleDateString("en-IN")}</td>
                     <td>${landdevelopment.description || "-"}</td>
                     <td>₹${Number(landdevelopment.amount).toLocaleString("en-IN")}</td>
